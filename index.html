@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dCYAT9fe5lsLCmvG8uI5DpjDeYQ9DdCyl+INpo9uNrE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="theme-color" content="#fcf6f7">
+<title>Családfa</title>
+<style>:root{--ink:#421d39;--plum:#713457;--muted:#735d70;--edge:#e5d7df;--paper:#fffcfa;--petal:#db8494;--heart:#bd783e;--shadow:0 6px 24px #4916360d,0 1px 3px #4916360a;color:var(--ink);font:15px/1.45 system-ui,sans-serif;background:#f9f3f5}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,input{color:inherit;font:inherit;border:none;background:none;min-width:0}
+button{cursor:pointer;display:flex;justify-content:center;align-items:center;font-weight:550;gap:8px;transition:box-shadow .16s}
+button:hover{background:#7134570d}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,#viewport:focus-visible{outline:3px solid #ae6390;outline-offset:2px}
+h1,h2,h3{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.03em}
+.logo{color:var(--plum);display:block}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#gate,#map{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(#7349621a .85px,transparent 1px) 50% 50%/19px 19px,linear-gradient(130deg,#f5edf6,#fff9f4 52%,#f9ecef)}
+#gate{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:26px 18px}
+.corner{position:absolute;bottom:0;left:0;z-index:-1;width:clamp(145px,26vw,450px);height:auto;aspect-ratio:346/322;opacity:.24;pointer-events:none;color:#845776;--petal:#db7286;--heart:#b9773d}
+.other{bottom:auto;left:auto;top:0;right:0;transform:rotate(180deg)}
+.paper{width:min(100%,416px);background:#fffdfa;border:1px solid #e8d6dd;box-shadow:0 20px 70px -18px #681e4921,0 3px 6px #54133506;padding:38px 42px 44px;border-radius:22px;text-align:center;min-width:0}
+.paper .logo{width:146px;height:118px;margin:auto}
+.paper h1{font-size:48px;letter-spacing:-.045em;margin:8px 0 34px}
+form{text-align:left}
+label{display:block;font-size:14px;font-weight:550;margin-bottom:8px}
+.box{border:1px solid #cfbac7;border-radius:11px;background:white;display:flex;align-items:center;gap:10px;padding-left:14px;color:#846a7c}
+.box:focus-within{box-shadow:0 0 0 3px #87447318;border-color:#94577a}
+#pass{height:50px;flex:auto;width:0;padding:0;outline:none;color:var(--ink);font-size:17px}
+#pass[type=password]{letter-spacing:1.4px}
+#eye{height:46px;width:42px;border-radius:9px}
+#eye[aria-pressed=true] #slash{display:none}
+#error{font-size:14px;color:#9e2643}
+#error:not(:empty){padding-top:10px}
+#login{margin-top:20px;width:100%;height:52px;border-radius:11px;color:white;background:var(--plum);font-size:16px;gap:14px}
+#login:hover{background:#56223f}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;min-height:320px}
+header,footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:15px clamp(15px,3vw,54px);border-bottom:1px solid var(--edge);background:var(--paper)}
+.brand,.tools,#viewSwitch,nav,.zoom,#legend{display:flex;align-items:center}
+.brand{gap:12px}
+.brand .logo{width:70px;height:58px}
+.brand h1{font-size:clamp(23px,2.1vw,31px);white-space:nowrap}
+#count{font-size:13px;color:var(--muted);margin-top:3px}
+#viewSwitch,nav,.zoom{background:white;border:1px solid var(--edge);border-radius:13px;padding:4px;gap:3px;box-shadow:0 1px 3px #49163605}
+#viewSwitch button,nav button,.zoom button,#sources,#lock{border-radius:9px;font-size:14px;min-height:38px;padding:6px 16px}
+#viewSwitch button[aria-pressed=true]{color:white;background:var(--plum)}
+.tools{justify-self:end;gap:12px}
+#lock{padding:10px;min-height:42px}
+#lookup{position:relative}
+#lookup>.icon{position:absolute;left:12px;top:12px;color:var(--muted);pointer-events:none}
+#query{height:44px;background:white;border-radius:11px;border:1px solid var(--edge);padding:0 10px 0 40px;width:min(19vw,236px);font-size:15px;color:#472638}
+#matches{position:absolute;top:calc(100% + 6px);right:0;width:max(100%,264px);padding:6px;background:white;color:#422138;border-radius:12px;box-shadow:0 10px 34px #2c091d23;max-height:48vh;overflow:auto}
+#matches:empty{display:none}
+#matches button,#kin button{width:100%;padding:12px;justify-content:space-between;font-size:14px;text-align:left;border-radius:8px}
+#matches p{padding:10px}
+small{font-size:13px;color:var(--muted);font-weight:450}
+#map{display:flex;flex-direction:column;align-items:center;background-size:17px 17px,cover}
+#map .corner{opacity:.12;width:min(24vw,310px)}
+nav{margin:24px 0 0;box-shadow:var(--shadow);z-index:1}
+nav button[aria-pressed=true]{background:#f4e3eb;color:#702846}
+#viewport{flex:1;align-self:stretch;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#canvas{position:relative;user-select:none;-webkit-user-select:none}
+#tree{position:absolute;transform-origin:top left}
+#tree>svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#canvas.drag{cursor:grab}#canvas.moving{cursor:grabbing}
+.person{position:absolute;display:flex;text-align:left;justify-content:flex-start;background:#fffdfc;gap:16px;padding:16px 21px;border-radius:18px;border:1px solid #d5c6e4;box-shadow:0 8px 25px #4916360c,0 2px 6px #49163609}
+.person.m{border-color:#e4bfc7}
+.person.root{background:var(--plum);color:white;border-color:transparent;box-shadow:0 9px 28px #581b4333}
+.person:hover,.person:focus-visible{background:#fff;box-shadow:0 10px 30px #57173523,0 0 0 2px #b690a9}
+.person.root:hover,.person.root:focus-visible{background:#5b2746}
+.initial{display:grid;place-items:center;border-radius:50%;width:60px;height:60px;flex:none;font:24px Georgia,serif;color:#5e427a;background:#ede5f5}
+.m .initial{color:#953e5d;background:#f9e1e4}
+.root .initial{color:#fff7ea;background:#ffffff1a;border:1px solid #ffffff44;font-size:29px}
+.person strong{font:normal 26px/1.13 Georgia,serif;letter-spacing:-.025em}
+.person small{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:14px}
+.root small{color:#f5dce8}
+i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a14d77;flex-shrink:0}
+footer{padding-block:11px;border-top:1px solid var(--edge);border-bottom:none;z-index:1}
+#legend{gap:9px;font-size:14px;color:var(--muted)}
+.zoom button{min-width:36px;font-size:20px;line-height:1;padding:6px}
+#scale{font-size:13px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+#fit{margin-left:3px}
+#sources{justify-self:end}
+dialog{color:var(--ink);width:min(440px,93vw);max-height:90dvh;padding:32px;background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:0 24px 64px #3810293d}
+dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
+#close{position:absolute;right:15px;top:15px;width:42px;height:42px;border-radius:100%}
+#bio h2{margin:4px 30px 0 0;font-size:34px}
+#bio h3{margin:26px 0 10px;font-size:22px}
+#bio p{margin:8px 0;color:#624a59}
+#bio .role{font-weight:600;color:var(--plum);font-size:14px}
+#bio .note{font-size:13px}
+#kin{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+#kin button{padding:13px 6px;font-size:15px}
+#kin button+button{border-top:1px solid var(--edge)}
+#kin small{margin-left:auto}
+.fan{--edge:#614358;--paper:#331f32;--muted:#e4cddd;--plum:#99486e;color:#fff4ec}
+.fan .logo{color:#edc4d2}
+.fan #map{background:radial-gradient(ellipse at 50% 74%,#4c2944,#281628 76%)}
+.fan #map .corner{color:#ffd9e2;opacity:.08}
+.fan #viewSwitch,.fan nav,.fan .zoom{background:#42263b}
+.fan nav button[aria-pressed=true]{background:#73445e;color:white}
+.fan button:hover{background-color:#ffffff21}
+.fan #matches button:hover{background:#fcf1f3}
+.fan #matches small{color:#735d70}
+.fan i{background:#eba5c2}
+#tree>.wheel{pointer-events:auto}
+.sector{cursor:pointer;outline:none}
+.sector path{stroke:#341c30;stroke-width:5;stroke-linejoin:round}
+.sector:hover path,.sector:focus-visible path{stroke:#fff8e9;stroke-width:5;filter:brightness(1.05)}
+.sector text{font:normal 32px Georgia,serif;fill:#3e2036}
+.sector .relation{font:500 17px system-ui}
+.sector.root text{fill:white}
+@media(max-width:940px){
+ header{grid-template-columns:1fr auto;gap:12px;padding-block:12px}
+ .brand .logo{width:50px;height:42px}
+ #viewSwitch{grid-row:2;grid-column:1/-1;justify-self:center}
+ #query{width:230px}
+ nav{margin-top:14px}
+}
+@media(max-width:600px){
+ .paper{padding:28px 24px 32px}
+ .paper h1{font-size:42px;margin-bottom:26px}
+ .paper .logo{width:123px;height:98px}
+ .brand{gap:8px}.brand .logo{width:46px;height:40px}
+ .brand h1{font-size:22px}
+ header{gap:9px 4px;padding:12px}
+ #lock{position:absolute;top:12px;right:10px}
+ .tools{grid-column:2;grid-row:2}
+ #viewSwitch{grid-column:1;justify-self:start}
+ #viewSwitch button{font-size:13px;padding:6px 10px;gap:5px}
+ #viewSwitch svg{width:17px}
+ #query{font-size:16px;padding-left:30px}
+ #lookup>.icon{width:16px;left:9px}
+ #query::placeholder{font-size:13px}
+ nav button{min-height:34px;font-size:13px;padding:5px 13px}
+ footer{grid-template-columns:auto 1fr;gap:2px;padding:7px 12px}
+ #legend{font-size:12px;gap:6px}
+ #sources{padding:5px 7px;min-height:32px;gap:5px;font-size:13px;grid-column:2;grid-row:1}
+ .zoom{grid-column:1/-1;justify-self:center;grid-row:2;padding:1px 4px}
+ .zoom button{min-height:34px}
+ dialog{padding:24px}
+}
+@media(max-width:410px){
+ #viewSwitch svg{display:none}
+
+}
+@media(max-height:520px) and (min-width:601px){
+ header{display:flex;justify-content:space-between;padding:4px 10px;gap:4px}
+ #query{width:21vw}.tools{gap:3px}.brand .logo{display:none}
+ #viewSwitch button,nav button{min-height:30px;padding:3px 9px;font-size:13px}
+ .brand h1{font-size:20px}#count{font-size:11px}
+ nav{margin-top:5px}
+ footer{padding-block:3px}.zoom{padding:0}
+}
+.person.vertical{flex-direction:column;text-align:center;padding:15px 6px;gap:12px;justify-content:center}
+.vertical .initial{width:53px;height:53px;font-size:21px}
+.vertical strong{font-size:23px}
+.vertical small{justify-content:center}
+@media(max-width:600px){
+ .sector:not(.root) text{font-size:37px}
+ .sector .relation,.sector:not(.root) .relation{font-size:25px}
+ .sector.root text:not(.relation){font-size:44px}
+}
+#app{grid-template-columns:minmax(0,1fr)}
+.fan #lookup>.icon{color:#75586b}
+@media(max-width:600px){
+ header{grid-template-columns:auto minmax(0,1fr);column-gap:10px}
+ .brand{grid-column:1/-1;grid-row:1}
+ .tools{justify-self:stretch}
+ #lookup,#query{width:100%}
+}
+
+@media(max-height:650px) and (max-width:600px){
+ header{padding-block:6px;row-gap:5px}
+ nav{margin-top:7px;padding:2px}
+ #lock{top:5px}
+ footer{grid-template-columns:1fr auto 1fr;padding:5px 8px}
+ #legend{grid-row:1;grid-column:1}.zoom{grid-row:1;grid-column:2}#sources{grid-row:1;grid-column:3}
+ #legend span{font-size:10px;line-height:1.15}
+ #legend{gap:4px}
+ #sources{font-size:12px;padding:3px;gap:3px}
+ #sources svg{display:none}
+ .zoom{gap:0}.zoom button{min-width:30px}
+ #scale{min-width:37px}
+}
+@media(max-height:450px) and (min-width:460px) and (max-width:600px){
+ header{display:flex;justify-content:space-between;gap:4px;padding:4px 8px}
+ .brand .logo,#viewSwitch svg{display:none}
+ .brand h1{font-size:18px}
+ #count{font-size:11px}
+ #query{width:22vw}
+ .tools{gap:3px}
+ #lock{position:static;padding:4px}
+ #viewSwitch button{padding:3px 6px;min-height:32px}
+ nav{margin-top:4px}
+ nav button{min-height:26px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="flower" fill="var(--petal)">
+   <path d="M0 0C-12-10-4-16 0-12C4-16 12-10 0 0" id="petal"/>
+   <use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+   <circle r="4" fill="var(--heart)"/><circle r="1.8" fill="#ffefc1"/>
+ </g>
+ <path id="leaf" d="M0 0Q-4-17 19-25Q20-7 0 0" fill="currentColor"/>
+ <g id="twig">
+  <path d="M0 0Q28-6 55-42Q70-61 105-66M42-27Q49-48 38-73M70-55Q86-70 82-94M18-7Q53-10 73-3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(21 -9) rotate(-23)"/>
+  <use href="#leaf" transform="translate(44 -41) rotate(-90) scale(.8)"/>
+  <use href="#leaf" transform="translate(44 -49) rotate(-6) scale(.73)"/>
+  <use href="#leaf" transform="translate(52 -37) rotate(63) scale(.93)"/>
+  <use href="#leaf" transform="translate(80 -73) rotate(-67) scale(.7)"/>
+  <use href="#leaf" transform="translate(81 -78) rotate(18) scale(.68)"/>
+  <use href="#leaf" transform="translate(90 -63) rotate(68) scale(.74)"/>
+  <use href="#leaf" transform="translate(36 -8) rotate(110) scale(.8)"/>
+  <use href="#flower" transform="translate(38 -73) rotate(12)"/>
+  <use href="#flower" transform="translate(109 -68) scale(.89)"/>
+  <use href="#flower" transform="translate(72 -4) rotate(-24) scale(.8)"/>
+  <circle cx="82" cy="-95" r="4.4" fill="var(--petal)"/>
+  <circle cx="12" cy="-44" r="2.8" fill="var(--heart)"/><circle cx="65" cy="-14" r="2" fill="var(--heart)"/>
+ </g>
+ <symbol id="treeMark" viewBox="0 0 240 193">
+  <g transform="translate(120 126) scale(.92)"><use href="#twig"/><use href="#twig" transform="scale(-1 1)"/></g>
+  <path d="M87 176Q126 170 117 77L120 31L123 77Q114 170 153 176Q122 172 120 154Q118 172 87 176" fill="currentColor"/>
+  <path d="M120 115Q119 93 92 70M120 115Q121 93 148 70M120 150Q84 151 73 164M120 150Q156 151 167 164" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(121 64) rotate(-8) scale(.88)"/><use href="#leaf" transform="translate(119 64) scale(-.88 .88) rotate(-8)"/>
+  <use href="#flower" transform="translate(120 24) scale(1.45)"/><use href="#flower" transform="translate(90 70) scale(.72)"/><use href="#flower" transform="translate(150 70) scale(.72)"/>
+  <path d="M65 177H175" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="corner" viewBox="0 -22 346 322">
+   <use href="#twig" transform="translate(-18 300) scale(2.25) rotate(-5)"/>
+   <use href="#twig" transform="translate(-52 247) scale(1.8) rotate(-36)"/>
+   <use href="#twig" transform="translate(118 323) scale(1.65) rotate(12)"/>
+ </symbol>
+ <symbol id="padlock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+</defs>
+</svg>
+
+<section id="gate">
+ <svg class="corner" aria-hidden="true"><use href="#corner"/></svg>
+ <svg class="corner other" aria-hidden="true"><use href="#corner"/></svg>
+ <div class="paper">
+  <svg class="logo" aria-hidden="true"><use href="#treeMark"/></svg>
+  <h1>Családfa</h1>
+  <form id="enter" method="post">
+   <label for="pass">Családi jelszó</label>
+   <div class="box">
+    <svg aria-hidden="true" class="icon"><use href="#padlock"/></svg>
+    <input id="pass" type="password" autocomplete="current-password" required autocapitalize="off" spellcheck="false" aria-describedby="error">
+    <button id="eye" type="button" aria-label="Jelszó megjelenítése" aria-pressed="false">
+     <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.1"/><path id="slash" d="m3 3 18 18"/></svg>
+    </button>
+   </div>
+   <p role="alert" id="error"></p>
+   <button id="login"><span>Családfa megnyitása</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+   <noscript>A megnyitáshoz engedélyezd a JavaScriptet.</noscript>
+  </form>
+ </div>
+</section>
+<div id="app" hidden>
+ <header>
+  <div class="brand">
+   <svg class="logo" aria-hidden="true"><use href="#treeMark"/></svg>
+   <div><h1 id="title"></h1><p id="count"></p></div>
+  </div>
+  <div id="viewSwitch" role="group" aria-label="Családfa nézete">
+ <button id="showTree" type="button" aria-pressed="true" aria-controls="tree"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="9" width="7" height="6" rx="1.5"/><path d="M9 12h3M12 12V5h3m-3 7v7h3"/><rect x="15" y="2" width="7" height="6" rx="1.5"/><rect x="15" y="16" width="7" height="6" rx="1.5"/></svg>Ágrajz</button>
+ <button id="showFan" type="button" aria-pressed="false" aria-controls="tree"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0H1zm4 0a7 7 0 0 1 14 0m-10 0a3 3 0 0 1 6 0M12 7v8M4.2 10.2 7 13m12.8-2.8L17 13"/></svg>Legyező</button>
+</div>
+
+  <div class="tools">
+   <div id="lookup">
+    <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="query" type="search" placeholder="Név keresése" aria-label="Név keresése" autocomplete="off" aria-controls="matches">
+    <div id="matches"></div>
+   </div>
+   <button id="lock" title="Családfa zárolása" aria-label="Családfa zárolása"><svg class="icon" aria-hidden="true"><use href="#padlock"/></svg></button>
+  </div>
+ </header>
+ <main id="map">
+  <svg class="corner" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner other" aria-hidden="true"><use href="#corner"/></svg>
+  <nav aria-label="Családi ág">
+   <button data-side="all" aria-pressed="true">Teljes fa</button>
+   <button data-side="f" aria-pressed="false">Apai ág</button>
+   <button data-side="m" aria-pressed="false">Anyai ág</button>
+  </nav>
+  <div id="viewport" tabindex="0" aria-label="Családfa"><div id="canvas"><div id="tree"></div></div></div>
+ </main>
+ <footer>
+  <p id="legend"><i></i><span id="label"></span></p>
+  <div class="zoom">
+   <button id="minus" aria-label="Kicsinyítés">−</button><output id="scale"></output><button id="plus" aria-label="Nagyítás">+</button>
+   <button id="fit" title="Igazítás az ablakhoz" aria-label="Igazítás az ablakhoz"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+  <button id="sources"><svg aria-hidden="true" class="icon"><use href="#book"/></svg>Források</button>
+ </footer>
+</div>
+<dialog id="detail" aria-labelledby="heading">
+ <button id="close" aria-label="Bezárás"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+ <div id="bio"></div>
+</dialog>
+<script>'use strict'
+const packet={"salt":"rMCFWHHUqu+H8i3ajJWGKoh/yus03eTr","iv":"GZsdEkmVlxOni34E","rounds":800000,"body":"Tp2rPeyaRjXhEsYy/NjnD/jyeju8bW6OwThXLAtoZ7IBxNwLmhzGQC4JBMtEtBLI6AM/e45VB77VHm65tFhoepIKP1LUhhv8ZBDSaOaswkyL8tHoXNEZ5mv+Kz7Dzz764eQjcGxt4BG3A0JHz5l+ns6qeH6XttC8ZFzRYWWNP4iqHXsioeINn8dcIIZ2bMkIEBsvBrcS8plblijNLb9xLagBatLZyCGbJieDIX6DmKE6ZRwOD0AV/gcnTAIhRahXHHy0wbj9iaqVStt0aNBA0zLcDaq7ba1g8/So6Llo+ZRZxpab5ErQVR8SAleW7qZNxoZnjo+ucuCrdre77GbeSOr2jUVcTuWlQenaS4P0nrKGwaKztKeT968cIL7VLTwB/faiuXPLHY7BcLuVKFakJYluCOoZv90jFfXkcUfJFev/MBheDERATR3fMmNEvW87J1dme54IqUHMOj9+E9h2XUS0Cf2dFA1wN8kNno0WjaQyplTp9Mg8o30vMgm07FmnvJFIPy9BQ5O8gLBZ/URO37U3qaEvEzJKilgWJWUhXCaX0THqz59jo5arpvbT+N0P9mNVChVSwKbYRkDTlA2Pt2CaUAUb/2+fYbPn8XqU2PqlxpiUGYmrtZ5Vgt9tWwzxZ4E8cfhu6APAEIV2Agg2ixfFPOLCrdrNE/bfP0vOqSbFc1H+ogAIW3qBKtNVEgl4Ttib1H0Z7EADviKa89qidJAJP+YdPz2hNCkZPPfriDkToBlwRds1ATw="}
+const el=id=>document.getElementById(id)
+const all=q=>[...document.querySelectorAll(q)]
+const field=el('pass')
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+function eye(show){
+ field.type=show?'text':'password'
+ el('eye').setAttribute('aria-pressed',String(show))
+ el('eye').setAttribute('aria-label',show?'Jelszó elrejtése':'Jelszó megjelenítése')
+}
+el('eye').onclick=()=>{eye(field.type==='password');field.focus()}
+field.oninput=()=>{el('error').textContent=''}
+async function decrypt(password){
+ const crypt=crypto.subtle
+ const raw=await crypt.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ const key=await crypt.deriveKey({name:'PBKDF2',salt:bytes(packet.salt),iterations:packet.rounds,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt'])
+ const plain=await crypt.decrypt({name:'AES-GCM',iv:bytes(packet.iv)},key,bytes(packet.body))
+ return JSON.parse(new TextDecoder().decode(plain))
+}
+el('enter').onsubmit=async e=>{
+ e.preventDefault()
+ if(el('login').disabled)return
+ if(!window.crypto?.subtle){el('error').textContent='A megnyitáshoz használj modern böngészőt és biztonságos kapcsolatot.';return}
+ el('login').disabled=true
+ el('login').firstChild.textContent='Megnyitás…'
+ el('error').textContent=''
+ let data
+ try{data=await decrypt(field.value.trim())}
+ catch{
+  el('error').textContent='Hibás jelszó. Próbáld újra.'
+  field.focus();field.select()
+ }finally{el('login').disabled=false;el('login').firstChild.textContent='Családfa megnyitása'}
+ if(!data)return
+ field.value='';eye(false)
+ el('gate').hidden=true
+ el('app').hidden=false
+ start(data)
+}
+window.addEventListener('pagehide',()=>{
+ field.value=''
+ el('query').value=''
+ el('app').hidden=true
+ el('detail').close()
+ document.title='Családfa'
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+function start({people,root,sources}){
+ const byId=id=>people.find(p=>p.id===id)
+ const sourceOf=p=>sources.find(s=>s.id===p.source)
+ const origin=byId(root)
+ const view=el('viewport'),canvas=el('canvas'),tree=el('tree'),detail=el('detail'),bio=el('bio')
+ const title=origin.name+' családfája'
+ document.title=el('title').textContent=title
+ el('label').textContent=sourceOf(origin).type
+ let fan=false,side='all',zoom=1,manual=false,base=1,w=0,h=0
+ const active=p=>side==='all'||p.id===root||p.side===side
+ const parents=p=>p.parents.map(byId).filter(active)
+ function add(parent,tag,text='',cls=''){
+  const item=document.createElement(tag)
+  item.textContent=text
+  if(cls)item.className=cls
+  parent.append(item)
+  return item
+ }
+ function vector(parent,tag,attrs){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
+  parent.append(node)
+  return node
+ }
+ const px=n=>n+'px'
+ const bounds=(node,x,y,width,height)=>Object.assign(node.style,{left:px(x),top:px(y),width:px(width),height:px(height)})
+ function show(){
+  if(!detail.open)detail.showModal()
+  detail.scrollTop=0
+  el('close').focus({preventScroll:true})
+ }
+ function list(container,relatives){
+  for(const [p,role] of relatives){
+   const b=add(container,'button',p.name)
+   add(b,'small',role)
+   const arr=add(b,'span','›')
+   arr.setAttribute('aria-hidden','true')
+   b.onclick=()=>{clearSearch();card(p)}
+  }
+ }
+ function evidence(s){
+  add(bio,'h3',s.type)
+  add(bio,'p',s.text)
+  add(bio,'p',s.note,'note')
+ }
+ function card(p){
+  bio.replaceChildren()
+  add(bio,'p',p.role,'role')
+  add(bio,'h2',p.name).id='heading'
+  const relatives=p.parents.map(i=>[byId(i),byId(i).side==='f'?'Édesapa':'Édesanya'])
+  people.filter(k=>k.parents.includes(p.id)).forEach(k=>relatives.push([k,'Gyermek']))
+  if(relatives.length){
+   add(bio,'h3','Közvetlen rokonok')
+   const kin=add(bio,'div');kin.id='kin'
+   list(kin,relatives)
+  }
+  evidence(sourceOf(p))
+  show()
+ }
+ el('sources').onclick=()=>{
+  bio.replaceChildren()
+  add(bio,'h2','Források').id='heading'
+  sources.forEach(evidence)
+  show()
+ }
+ el('close').onclick=()=>detail.close()
+ detail.onclick=e=>{
+  const r=detail.getBoundingClientRect()
+  if(e.target===detail && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))detail.close()
+ }
+ el('lock').onclick=()=>{
+  document.title='Családfa'
+  el('app').hidden=true
+  el('gate').hidden=false
+  el('query').value=''
+  location.reload()
+ }
+ const query=el('query'),matches=el('matches')
+ const fold=s=>s.toLocaleLowerCase('hu').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ function clearSearch(){query.value='';matches.replaceChildren()}
+ function search(){
+  matches.replaceChildren()
+  const term=fold(query.value.trim())
+  if(!term)return
+  const hits=people.filter(p=>fold(p.name).includes(term))
+  if(!hits.length)add(matches,'p','Nincs találat.')
+  else list(matches,hits.map(p=>[p,p.role]))
+ }
+ query.oninput=query.onfocus=search
+ el('lookup').onkeydown=e=>{
+  if(e.key==='Escape'){clearSearch();query.focus()}
+  if(e.key==='Enter'&&e.target===query)matches.querySelector('button')?.click()
+  if(e.key==='ArrowDown'){e.preventDefault();(e.target===query?matches.firstElementChild:e.target.nextElementSibling)?.focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling?.matches('button')?e.target.previousElementSibling:query).focus()}
+ }
+ document.addEventListener('pointerdown',e=>{if(!el('lookup').contains(e.target))clearSearch()})
+ matches.onmousedown=e=>e.preventDefault()
+ el('lookup').addEventListener('focusout',e=>{if(!el('lookup').contains(e.relatedTarget))matches.replaceChildren()})
+ function diagram(){
+  const mobile=view.clientWidth<620&&view.clientHeight>view.clientWidth*.6
+  const cw=mobile?178:292,ch=mobile?174:110
+  const space=mobile?18:66,gap=mobile?78:142
+  let row=0,levels=0
+  const cells=[],lines=[]
+  function visit(p,depth){
+   levels=Math.max(levels,depth+1)
+   const kids=parents(p).map(q=>visit(q,depth+1))
+   const pos=kids.length?(kids[0].pos+kids[kids.length-1].pos)/2:row++
+   const x=mobile?pos*(cw+space):depth*(cw+gap)
+   const y=mobile?depth===0?0:112+gap+(depth-1)*(ch+gap):pos*(ch+space)
+   const box={x,y,pos,p,width:mobile&&!depth?254:cw,height:mobile&&!depth?112:ch}
+   if(mobile&&!depth)box.x+=(cw-box.width)/2
+   cells.push(box)
+   for(const kid of kids)lines.push([box,kid])
+   return box
+  }
+  visit(origin,0)
+  const min=Math.min(...cells.map(c=>c.x))
+  for(const c of cells)c.x-=min
+  w=Math.max(...cells.map(c=>c.x+c.width))
+  h=Math.max(...cells.map(c=>c.y+c.height))
+  const svg=vector(tree,'svg',{width:w,height:h,'aria-hidden':true})
+  for(const [a,b] of lines){
+   const x=a.x+a.width*(mobile ? .5 : 1),y=a.y+a.height*(mobile?1:.5)
+   const u=b.x+(mobile?cw/2:0),v=b.y+(mobile?0:ch/2)
+   const d=mobile?'M'+x+' '+y+' C'+x+' '+(y+gap*.63)+' '+u+' '+(v-gap*.63)+' '+u+' '+v:
+    'M'+x+' '+y+' C'+(x+gap*.62)+' '+y+' '+(u-gap*.62)+' '+v+' '+u+' '+v
+   const color=b.p.side==='m'?'#c88699':'#9b82b2'
+   vector(svg,'path',{d,fill:'none',stroke:color,'stroke-width':2.4})
+   vector(svg,'circle',{cx:u,cy:v,r:5,fill:color})
+  }
+  for(const {x,y,width,height,p} of cells.reverse()){
+   const b=add(tree,'button','', 'person '+(p.side||'root')+(mobile&&p!==origin?' vertical':''))
+   bounds(b,x,y,width,height)
+   const initials=p.name.split(/\s+/).map(s=>s[0]).join('')
+   add(b,'span',initials,'initial').setAttribute('aria-hidden','true')
+   const label=add(b,'span')
+   add(label,'strong',p.name)
+   const role=add(label,'small')
+   if(p!==origin)add(role,'i')
+   role.append(p.role)
+   b.onclick=()=>card(p)
+  }
+  return levels
+ }
+ function wheel(){
+  const depth=p=>1+Math.max(0,...parents(p).map(depth))
+  const levels=depth(origin)
+  const inner=160,band=222,R=inner+band*(levels-1)
+  w=R*2+16;h=R+18
+  const svg=vector(tree,'svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h,class:'wheel'})
+  function xy(r,t){return [w/2-r*Math.cos(t),h-9-r*Math.sin(t)]}
+  function slice(p,level,a,b){
+   const r=level?inner+band*(level-1):0,rr=level?r+band:inner
+   const d='M'+xy(rr,a)+'A'+[rr,rr,0,0,1, ...xy(rr,b)]+'L'+xy(r,b)+(r?'A'+[r,r,0,0,0,...xy(r,a)]:'')+'Z'
+   const g=vector(svg,'g',{class:'sector '+(p.side||'root'),tabindex:0,role:'button','aria-label':p.name+', '+p.role})
+   vector(g,'path',{d,fill:p.side==='m'?'#f4c9cf':p.side==='f'?'#ddc9e8':'#884665'})
+   const [x,y]=xy(level?r+band*.5:70,(a+b)/2)
+   vector(g,'text',{x,y:y-3,'text-anchor':'middle'}).textContent=p.name
+   vector(g,'text',{x,y:y+32,'text-anchor':'middle',class:'relation'}).textContent=p.role
+   g.onclick=()=>card(p)
+   g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card(p)}}
+   const group=parents(p),span=(b-a)/group.length
+   group.forEach((q,i)=>slice(q,level+1,a+i*span,a+(i+1)*span))
+  }
+  slice(origin,0,0,Math.PI)
+  return levels
+ }
+ function size(){
+  const pad=view.clientWidth<620||view.clientHeight<350?20:52
+  base=Math.min((view.clientWidth-pad)/w,(view.clientHeight-pad)/h,fan?1.26:1.13)
+  base=Math.max(.15,base)
+  if(!manual)zoom=base
+  const W=Math.max(view.clientWidth,w*zoom+pad),H=Math.max(view.clientHeight,h*zoom+pad)
+  canvas.style.width=px(W);canvas.style.height=px(H)
+  canvas.classList.toggle('drag',W>view.clientWidth||H>view.clientHeight)
+  bounds(tree,(W-w*zoom)/2,(H-h*zoom)/2,w,h)
+  tree.style.transform='scale('+zoom+')'
+  view.scrollLeft=(W-view.clientWidth)/2;view.scrollTop=(H-view.clientHeight)/2
+  el('scale').textContent=Math.round(100*zoom)+'%'
+  el('minus').disabled=zoom<=Math.min(.4,base)
+  el('plus').disabled=zoom>=2.6
+ }
+ function render(){
+  query.placeholder=window.innerWidth<590?'Keresés':'Név keresése'
+  manual=false
+  tree.replaceChildren()
+  el('app').classList.toggle('fan',fan)
+  el('showFan').setAttribute('aria-pressed',String(fan))
+  el('showTree').setAttribute('aria-pressed',String(!fan))
+  all('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===side)))
+  const n=fan?wheel():diagram()
+  el('count').textContent=n+' nemzedék · '+people.filter(active).length+' személy'
+  size()
+ }
+ el('showFan').onclick=()=>{fan=true;render()}
+ el('showTree').onclick=()=>{fan=false;render()}
+ all('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;render()})
+ el('plus').onclick=()=>{manual=true;zoom=Math.min(zoom*1.25,2.6);size()}
+ el('minus').onclick=()=>{manual=true;zoom=Math.max(zoom/1.25,Math.min(.4,base));size()}
+ el('fit').onclick=()=>{manual=false;size()}
+ let drag=null
+ canvas.onpointerdown=e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||!canvas.classList.contains('drag')||e.target.closest('button,.sector'))return
+  canvas.setPointerCapture(e.pointerId)
+  canvas.classList.add('moving')
+  drag=[view.scrollLeft+e.clientX,view.scrollTop+e.clientY]
+ }
+ canvas.onpointermove=e=>{if(drag){view.scrollLeft=drag[0]-e.clientX;view.scrollTop=drag[1]-e.clientY}}
+ canvas.onlostpointercapture=()=>{canvas.classList.remove('moving');drag=null}
+ window.addEventListener('resize',render)
+ render()
+}
+</script>
+</body></html>
