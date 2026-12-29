@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dCYAT9fe5lsLCmvG8uI5DpjDeYQ9DdCyl+INpo9uNrE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GPMAnD/ReFHqtG5vpv6DfAQUzkTSkPZa+hPMU0DV5zU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#fcf6f7">
 <title>Családfa</title>
 <style>:root{--ink:#421d39;--plum:#713457;--muted:#735d70;--edge:#e5d7df;--paper:#fffcfa;--petal:#db8494;--heart:#bd783e;--shadow:0 6px 24px #4916360d,0 1px 3px #4916360a;color:var(--ink);font:15px/1.45 system-ui,sans-serif;background:#f9f3f5}
@@ -250,11 +250,12 @@ dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
  <div class="paper">
   <svg class="logo" aria-hidden="true"><use href="#treeMark"/></svg>
   <h1>Családfa</h1>
-  <form id="enter" method="post">
-   <label for="pass">Családi jelszó</label>
+  <p id="incomplete">A megnyitáshoz használd a teljes családi linket, a # jel utáni résszel együtt.</p>
+  <form id="enter" method="post" hidden>
+   <label for="pass">Családi jelszó (5 betű)</label>
    <div class="box">
     <svg aria-hidden="true" class="icon"><use href="#padlock"/></svg>
-    <input id="pass" type="password" autocomplete="current-password" required autocapitalize="off" spellcheck="false" aria-describedby="error">
+    <input id="pass" type="password" minlength="5" maxlength="5" autocorrect="off" autocomplete="current-password" required autocapitalize="off" spellcheck="false" aria-describedby="error">
     <button id="eye" type="button" aria-label="Jelszó megjelenítése" aria-pressed="false">
      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.1"/><path id="slash" d="m3 3 18 18"/></svg>
     </button>
@@ -309,7 +310,7 @@ dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
  <div id="bio"></div>
 </dialog>
 <script>'use strict'
-const packet={"salt":"rMCFWHHUqu+H8i3ajJWGKoh/yus03eTr","iv":"GZsdEkmVlxOni34E","rounds":800000,"body":"Tp2rPeyaRjXhEsYy/NjnD/jyeju8bW6OwThXLAtoZ7IBxNwLmhzGQC4JBMtEtBLI6AM/e45VB77VHm65tFhoepIKP1LUhhv8ZBDSaOaswkyL8tHoXNEZ5mv+Kz7Dzz764eQjcGxt4BG3A0JHz5l+ns6qeH6XttC8ZFzRYWWNP4iqHXsioeINn8dcIIZ2bMkIEBsvBrcS8plblijNLb9xLagBatLZyCGbJieDIX6DmKE6ZRwOD0AV/gcnTAIhRahXHHy0wbj9iaqVStt0aNBA0zLcDaq7ba1g8/So6Llo+ZRZxpab5ErQVR8SAleW7qZNxoZnjo+ucuCrdre77GbeSOr2jUVcTuWlQenaS4P0nrKGwaKztKeT968cIL7VLTwB/faiuXPLHY7BcLuVKFakJYluCOoZv90jFfXkcUfJFev/MBheDERATR3fMmNEvW87J1dme54IqUHMOj9+E9h2XUS0Cf2dFA1wN8kNno0WjaQyplTp9Mg8o30vMgm07FmnvJFIPy9BQ5O8gLBZ/URO37U3qaEvEzJKilgWJWUhXCaX0THqz59jo5arpvbT+N0P9mNVChVSwKbYRkDTlA2Pt2CaUAUb/2+fYbPn8XqU2PqlxpiUGYmrtZ5Vgt9tWwzxZ4E8cfhu6APAEIV2Agg2ixfFPOLCrdrNE/bfP0vOqSbFc1H+ogAIW3qBKtNVEgl4Ttib1H0Z7EADviKa89qidJAJP+YdPz2hNCkZPPfriDkToBlwRds1ATw="}
+const packet={"salt":"1uMEK704hWfG3QEqEgKryfpK5UErw2sw","iv":"/0CuwkH5Wd3P3S4P","rounds":800000,"body":"jLzShEjuZ3Jgo2pgeQ0L5JJ9tr8UcSCdvhLktoMJcEGOqQaIZHxXPu7cqGehE4R5LIx5r1dJ/H75BpEXdVwNTvJzC86JXuGZoQ+3axuyGupGAAY7/75yZxKUHoulM2WSgSeF0PoCFYrqcLwLl3gRev8V6d2Xme4ZXoH3z4vv5PM82Tuogw/ESK4dGI3zM9ChHNbReMsZQ8/BtI6Q+0hariaTYqIsFXRzXk3iSWws12i88eN7s1EeYrCEesO2GEFA71nX7kIqFD/fcblvVysVXSpQ9l4ZStCUx78m/eV9TfGNUr7mNBowkealYi/+U8xiztoy/mjuZWZkzXn2hHIw5TzX/cw3mqk/u/+LCC7hx9/LG5IOooQGP0C2kPLn6017C+jxd1ORF04M9pFnZJDAeUeCPfHxD7qPhJHEO4iIt+bQrK8Pv4VspegydqFCyg7P2pA27ODTYgQj5b+1AUbMtiZP8pJKVSZPysxQNJtQFpnfd77oR0CxZIXfU8cI13KLGHpvdHP9L27rwDyM/KCJ42+H/jpS6ewGxKqFI9b2lEA4Ir2u9Kk35BPruMk98u7nw9G0Qxh6/YxDdWwNi5OgtUyVMWXwSBFihtgK/wvyC+hZESYxtnaIXGBGS3QgmU1YajAKWx2re9JX2tqruZ1F/2GrwYGxw22/g9TDTQJYY+24jt1/RyNLS4vEzSvh93/PbIjl9fqI3XAMIz5luNldcyB0S+sOExfymNvcbXdO6wIhSaaM6ETejns="}
 const el=id=>document.getElementById(id)
 const all=q=>[...document.querySelectorAll(q)]
 const field=el('pass')
@@ -321,16 +322,24 @@ function eye(show){
 }
 el('eye').onclick=()=>{eye(field.type==='password');field.focus()}
 field.oninput=()=>{el('error').textContent=''}
+function checkLink(){
+ const ok=/^#[A-Za-z0-9_-]{32}$/.test(location.hash)
+ el('enter').hidden=!ok
+ el('incomplete').hidden=ok
+ return ok
+}
+window.addEventListener('hashchange',()=>{if(el('app').hidden)checkLink();else location.reload()})
+checkLink()
 async function decrypt(password){
  const crypt=crypto.subtle
- const raw=await crypt.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ const raw=await crypt.importKey('raw',new TextEncoder().encode(location.hash.slice(1)+':'+password),'PBKDF2',false,['deriveKey'])
  const key=await crypt.deriveKey({name:'PBKDF2',salt:bytes(packet.salt),iterations:packet.rounds,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt'])
  const plain=await crypt.decrypt({name:'AES-GCM',iv:bytes(packet.iv)},key,bytes(packet.body))
  return JSON.parse(new TextDecoder().decode(plain))
 }
 el('enter').onsubmit=async e=>{
  e.preventDefault()
- if(el('login').disabled)return
+ if(el('login').disabled||!checkLink())return
  if(!window.crypto?.subtle){el('error').textContent='A megnyitáshoz használj modern böngészőt és biztonságos kapcsolatot.';return}
  el('login').disabled=true
  el('login').firstChild.textContent='Megnyitás…'
@@ -338,7 +347,7 @@ el('enter').onsubmit=async e=>{
  let data
  try{data=await decrypt(field.value.trim())}
  catch{
-  el('error').textContent='Hibás jelszó. Próbáld újra.'
+  el('error').textContent='Hibás jelszó vagy hiányos link. Próbáld újra.'
   field.focus();field.select()
  }finally{el('login').disabled=false;el('login').firstChild.textContent='Családfa megnyitása'}
  if(!data)return
