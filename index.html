@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GPMAnD/ReFHqtG5vpv6DfAQUzkTSkPZa+hPMU0DV5zU='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-atTqHl8yhM7exmwCKk+Xt0Zb+BUOP7XUH3IkBG4Wt9Y='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#fcf6f7">
 <title>Családfa</title>
 <style>:root{--ink:#421d39;--plum:#713457;--muted:#735d70;--edge:#e5d7df;--paper:#fffcfa;--petal:#db8494;--heart:#bd783e;--shadow:0 6px 24px #4916360d,0 1px 3px #4916360a;color:var(--ink);font:15px/1.45 system-ui,sans-serif;background:#f9f3f5}
@@ -199,6 +199,13 @@ dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
  nav{margin-top:4px}
  nav button{min-height:26px}
 }
+
+#bio .press{margin-top:22px;border-top:1px solid var(--edge);padding-top:18px}
+#bio .edition{font-weight:650;font-size:13px;color:var(--plum)}
+#bio .press h3{margin:8px 0;line-height:1.16;font-size:24px}
+#bio .press a{display:inline-flex;align-items:center;color:white;background:var(--plum);border-radius:8px;padding:10px 14px;min-height:44px;font-size:14px;text-decoration:none;font-weight:600;margin-top:6px}
+#bio .press a:hover{background:var(--ink)}
+#bio .press a:focus-visible{outline:3px solid #ae6390;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -310,7 +317,7 @@ dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
  <div id="bio"></div>
 </dialog>
 <script>'use strict'
-const packet={"salt":"1uMEK704hWfG3QEqEgKryfpK5UErw2sw","iv":"/0CuwkH5Wd3P3S4P","rounds":800000,"body":"jLzShEjuZ3Jgo2pgeQ0L5JJ9tr8UcSCdvhLktoMJcEGOqQaIZHxXPu7cqGehE4R5LIx5r1dJ/H75BpEXdVwNTvJzC86JXuGZoQ+3axuyGupGAAY7/75yZxKUHoulM2WSgSeF0PoCFYrqcLwLl3gRev8V6d2Xme4ZXoH3z4vv5PM82Tuogw/ESK4dGI3zM9ChHNbReMsZQ8/BtI6Q+0hariaTYqIsFXRzXk3iSWws12i88eN7s1EeYrCEesO2GEFA71nX7kIqFD/fcblvVysVXSpQ9l4ZStCUx78m/eV9TfGNUr7mNBowkealYi/+U8xiztoy/mjuZWZkzXn2hHIw5TzX/cw3mqk/u/+LCC7hx9/LG5IOooQGP0C2kPLn6017C+jxd1ORF04M9pFnZJDAeUeCPfHxD7qPhJHEO4iIt+bQrK8Pv4VspegydqFCyg7P2pA27ODTYgQj5b+1AUbMtiZP8pJKVSZPysxQNJtQFpnfd77oR0CxZIXfU8cI13KLGHpvdHP9L27rwDyM/KCJ42+H/jpS6ewGxKqFI9b2lEA4Ir2u9Kk35BPruMk98u7nw9G0Qxh6/YxDdWwNi5OgtUyVMWXwSBFihtgK/wvyC+hZESYxtnaIXGBGS3QgmU1YajAKWx2re9JX2tqruZ1F/2GrwYGxw22/g9TDTQJYY+24jt1/RyNLS4vEzSvh93/PbIjl9fqI3XAMIz5luNldcyB0S+sOExfymNvcbXdO6wIhSaaM6ETejns="}
+const packet={"salt":"7BVQ467tdwV70ycOqtKq3yYAwbiJZZ0/","iv":"Fsw6c75Sp3Pn7RIF","rounds":800000,"body":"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"}
 const el=id=>document.getElementById(id)
 const all=q=>[...document.querySelectorAll(q)]
 const field=el('pass')
@@ -405,6 +412,21 @@ function start({people,root,sources}){
   }
  }
  function evidence(s){
+  if(s.url){
+   const url=new URL(s.url)
+   if(url.origin!=='https://library.hungaricana.hu'||!url.pathname.startsWith('/hu/view/'))return
+   const item=add(bio,'article','','press')
+   add(item,'div',s.label,'edition')
+   add(item,'h3',s.type)
+   add(item,'p',s.text)
+   add(item,'p',s.note,'note')
+   const a=add(item,'a','Eredeti lap megnyitása ↗')
+   a.href=url.href
+   a.target='_blank'
+   a.rel='noopener noreferrer'
+   a.setAttribute('aria-label',s.label+' megnyitása új lapon a Hungaricanán')
+   return
+  }
   add(bio,'h3',s.type)
   add(bio,'p',s.text)
   add(bio,'p',s.note,'note')
@@ -413,7 +435,7 @@ function start({people,root,sources}){
   bio.replaceChildren()
   add(bio,'p',p.role,'role')
   add(bio,'h2',p.name).id='heading'
-  const relatives=p.parents.map(i=>[byId(i),byId(i).side==='f'?'Édesapa':'Édesanya'])
+  const relatives=p.parents.map((i,index)=>[byId(i),index===0?'Édesapa':'Édesanya'])
   people.filter(k=>k.parents.includes(p.id)).forEach(k=>relatives.push([k,'Gyermek']))
   if(relatives.length){
    add(bio,'h3','Közvetlen rokonok')
@@ -421,6 +443,7 @@ function start({people,root,sources}){
    list(kin,relatives)
   }
   evidence(sourceOf(p))
+  for(const id of p.extra||[])evidence(sources.find(s=>s.id===id))
   show()
  }
  el('sources').onclick=()=>{
