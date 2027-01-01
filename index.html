@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9q2oRhCmTPbK3ET+OtKxxDI4jvEbX2a/okVNiNVO9Ws='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AvGlOPFvWzRyLpOchuHsx1dNdrKtRuVEhhQdzUcz3eo='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#fcf6f7">
 <title>Családfa</title>
 <style>:root{--ink:#421d39;--plum:#713457;--muted:#735d70;--edge:#e5d7df;--paper:#fffcfa;--petal:#db8494;--heart:#bd783e;--shadow:0 6px 24px #4916360d,0 1px 3px #4916360a;color:var(--ink);font:15px/1.45 system-ui,sans-serif;background:#f9f3f5}
@@ -232,7 +232,7 @@ dialog::backdrop{background:#31132566;backdrop-filter:blur(4px)}
 .person strong{font:normal 18px/1.1 Georgia,serif;letter-spacing:-.02em;display:block;white-space:nowrap}
 .person small{margin-top:3px;font-size:12px;line-height:1.25;display:block}
 .person.candidate small,#matches .candidate small,#kin .candidate small{color:#8a4c00}
-.moreRole{margin-left:auto;font-size:12px;color:var(--muted)}
+
 #matches button,#kin button{font-weight:550}
 #matches small,#kin small{font-size:12px;text-align:right;max-width:49%;margin-left:auto}
 #bio .certainty{font-size:13px;font-weight:600;width:fit-content;padding:4px 10px;border-radius:8px;margin:14px 0}
@@ -425,6 +425,47 @@ dialog{width:min(490px,94vw)}
 .dense .person strong{font-size:18px;line-height:1}
 .dense .person small{margin-top:1px;font-size:12px;line-height:1.04;white-space:nowrap}
 .dense .person .marker{width:23px;height:23px}
+
+/* Nemzedékek az oszlopok és a gyűrűk fölött */
+#generations{flex:none;position:relative;width:100%;height:56px;overflow:clip;align-self:stretch}
+#generations button{display:flex;flex-direction:column;gap:1px;line-height:1.28;font-size:14px;color:var(--plum);padding:4px 0;border-radius:8px;white-space:nowrap;min-width:0}
+#generations small{font-weight:450;color:var(--muted);font-size:.82em}
+#app:not(.fan) #generations button{position:absolute;bottom:2px;transform:translateX(-50%);width:var(--cell);font-size:var(--type);border-bottom:1px solid #d5b9c9;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#app:not(.fan) #generations button[aria-pressed=true]{border-radius:8px;background:var(--plum);color:white}
+#generations button[aria-pressed=true] small{color:inherit}
+#generations button:focus-visible{outline-offset:-2px}
+.fan #generations{height:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:8px 0 0}
+.fan #generations button{color:#ffebed;min-width:108px;padding-inline:8px;background:#fff2fb0a}
+.fan #generations button:hover{background:#fff2fb20}
+.fan #generations button[aria-pressed=true]{color:#43203a;background:#ffe4ed}
+.person.dimmed:not(:hover):not(:focus-visible),.sector.dimmed:not(:hover):not(:focus-visible){opacity:.38}
+#bio .role{margin:4px 30px 0 0}
+#bio .identifier{font-size:14px;margin:2px 32px 3px 0}
+.outline .person .degree{font-weight:600;letter-spacing:-.01em}
+.outline .person small{margin-top:2px}
+#matches{width:max(100%,324px)}
+@media(min-width:970px) and (max-height:850px){
+ header{padding-block:7px}
+ footer{padding-block:5px}
+ .filters{margin-top:8px}
+ #generations{height:51px}
+}
+@media(max-width:600px){#matches{width:100%}}
+@media(max-width:700px),(max-height:560px){
+ .fan #generations{gap:1px 4px;padding-top:5px}
+ .fan #generations button{flex-direction:row-reverse;gap:4px;font-size:12px;min-width:0;padding:6px}
+ .fan #generations small{font-size:inherit}
+}
+@media(max-width:700px){
+ .fan #generations button{width:31%;max-width:148px;padding:6px 0}
+}
+@media(max-width:355px){.fan #generations button{font-size:11px}}
+
+@media(max-width:700px),(max-height:560px){.fan #generations small span{display:none}}
+
+@media(min-width:540px) and (max-width:700px) and (max-height:520px){
+ .fan #generations button{width:auto;flex:1;gap:2px;font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -507,7 +548,7 @@ dialog{width:min(490px,94vw)}
   <div class="tools">
    <div id="lookup">
     <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input id="query" type="search" placeholder="Név keresése" aria-label="Név keresése" autocomplete="off" aria-controls="matches">
+    <input id="query" type="search" placeholder="Név vagy nemzedék" aria-label="Név vagy nemzedék keresése" autocomplete="off" aria-controls="matches">
     <div id="matches"></div>
    </div>
    <button id="lock" title="Családfa zárolása" aria-label="Családfa zárolása"><svg class="icon" aria-hidden="true"><use href="#padlock"/></svg></button>
@@ -521,6 +562,7 @@ dialog{width:min(490px,94vw)}
    <button data-side="f" aria-pressed="false">Apai ág</button>
    <button data-side="m" aria-pressed="false">Anyai ág</button>
   </nav><label class="showTips"><input id="tips" type="checkbox" checked>Jelöltek</label></div>
+  <div id="generations" role="group" aria-label="Nemzedék kiemelése" hidden></div>
   <div id="viewport" tabindex="0" aria-label="Családfa"><div id="canvas"><div id="tree"></div></div></div>
  </main>
  <footer>
@@ -619,8 +661,23 @@ function start({people,root,sources,archiveHosts:hosts}){
  const tips=el('tips')
  const statusText={family:'Családi közlés',proof:'Iratban megnevezett szülő',candidate:'Feltételezett kapcsolat',root:'Kiindulópont'}
  const included=p=>p.status!=='candidate'||(stories.open?storyTips:tips).checked
- const short=p=>p.tag||p.role
- const label=p=>[p.name,p.role,p.tag,statusText[p.status]].filter(Boolean).join(' · ')
+ // A sorszám mindig a teljes, gyökértől induló útból származik.
+ const generations=el('generations')
+ const column=202,gap=40
+ const degree=new Map()
+ function assign(p,n){
+  if(degree.has(p)&&degree.get(p)<=n)return
+  degree.set(p,n)
+  p.parents.forEach(id=>assign(byId(id),n+1))
+ }
+ assign(origin,1)
+ const groupNames=['','Kiindulópont','Szülők','Nagyszülők','Dédszülők','Ükszülők','Szépszülők']
+ const groupName=n=>groupNames[n]||'Felmenők'
+ const ordinal=n=>n+'. nemzedék'
+ const relation=p=>ordinal(degree.get(p))+' · '+p.role
+ const caption=p=>[relation(p),p.tag].filter(Boolean).join(' · ')
+ const label=p=>[p.name,caption(p),statusText[p.status]].join(' · ')
+ let selected=0
  let outline=false
  let fan=false,side='all',zoom=1,manual=false,base=1,w=0,h=0
  const active=p=>(p.status!=='candidate'||tips.checked)&&(side==='all'||p.id===root||p.side===side)
@@ -651,7 +708,7 @@ function start({people,root,sources,archiveHosts:hosts}){
    b.dataset.id=p.id
    b.className=p.status
    add(b,'small',role+(p.status==='candidate'?' · Jelölt':''))
-   b.setAttribute('aria-label',label(p)+' · '+role)
+   b.setAttribute('aria-label',role===caption(p)?label(p):label(p)+' · '+role)
    const arr=add(b,'span','›')
    arr.setAttribute('aria-hidden','true')
    b.onclick=()=>{clearSearch();card(p)}
@@ -694,7 +751,8 @@ function start({people,root,sources,archiveHosts:hosts}){
  }
  function card(p){
   bio.replaceChildren()
-  add(bio,'p',p.role+(p.tag?' · '+p.tag:''),'role')
+  add(bio,'p',relation(p),'role')
+  if(p.tag)add(bio,'p',p.tag,'identifier')
   add(bio,'h2',p.name).id='heading'
   if(p!==origin)add(bio,'div',statusText[p.status],'certainty '+p.status)
   if(p.note)add(bio,'p',p.note,'intro')
@@ -783,8 +841,13 @@ function start({people,root,sources,archiveHosts:hosts}){
   const term=fold(query.value.trim())
   if(!term)return
   const eligible=people.filter(included)
-  const hits=eligible.filter(p=>[p.name+' '+p.tag,...(p.aliases||[])].some(n=>fold(n).includes(term)))
-  const links=hits.map(p=>[p,[p.role,p.tag].filter(Boolean).join(' · ')])
+  const hits=eligible.filter(p=>{
+   const n=degree.get(p)
+   const byLevel=fold(groupName(n)).startsWith(term)||fold(ordinal(n)).startsWith(term.replace(/^(\d+)\s/,'$1. '))
+   return [p.name+' '+p.tag,...(p.aliases||[])].some(s=>fold(s).includes(term))||
+    (active(p)&&(byLevel||fold(p.role).includes(term)))
+  })
+  const links=hits.map(p=>[p,caption(p)])
   if(!hits.some(p=>fold(p.name)===term)){
    for(const p of eligible){
     if(hits.includes(p))continue
@@ -836,13 +899,13 @@ function start({people,root,sources,archiveHosts:hosts}){
   const open=add(node,'button','','openCard')
   const who=add(open,'span')
   add(who,'strong',p.name)
-  add(who,'small',[p.role,p.tag].filter(Boolean).join(' · '))
+  add(who,'small',caption(p))
   add(open,'span','Adatlap ›','go')
   open.setAttribute('aria-label',label(p)+' · Adatlap')
   open.onclick=()=>card(p)
   storyText(node,p)
   const {kind,title,text,refs}=p.story
-  const content=fold([label(p),...(p.aliases||[]),title,text,genres[kind],...refs.flatMap(i=>[refIndex.get(i).type,refIndex.get(i).label])].join(' '))
+  const content=fold([label(p),groupName(degree.get(p)),...(p.aliases||[]),title,text,genres[kind],...refs.flatMap(i=>[refIndex.get(i).type,refIndex.get(i).label])].join(' '))
   return {node,p,content}
  })
  const empty=add(storyList,'div','','noStory')
@@ -882,16 +945,59 @@ function start({people,root,sources,archiveHosts:hosts}){
   const r=stories.getBoundingClientRect()
   if(e.target===stories&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))stories.close()
  }
+ // A legyező és az ágrajz ugyanazt a kiemelést használja.
+ function highlight(n){
+  selected=n
+  for(const button of generations.children)button.setAttribute('aria-pressed',String(Number(button.dataset.level)===n))
+  for(const node of tree.querySelectorAll('[data-level]')){
+   node.classList.toggle('dimmed',!!n&&Number(node.dataset.level)!==n)
+  }
+ }
+ function headings(levels){
+  generations.replaceChildren()
+  generations.hidden=outline
+  if(outline||selected>levels)selected=0
+  if(outline)return
+  for(let n=1;n<=levels;n++){
+   const button=add(generations,'button')
+   button.dataset.level=n
+   button.title=ordinal(n)+' · Kiemelés be- és kikapcsolása'
+   button.setAttribute('aria-label',ordinal(n)+' · '+groupName(n))
+   add(button,'span',groupName(n))
+   const num=add(button,'small',n+'.')
+   add(num,'span',' nemzedék')
+   button.onclick=()=>highlight(selected===n?0:n)
+   if(!fan)button.onfocus=()=>{
+    if(!button.matches(':focus-visible'))return
+    const x=tree.offsetLeft+(column/2+(n-1)*(column+gap))*zoom
+    if(x-column*zoom/2<view.scrollLeft||x+column*zoom/2>view.scrollLeft+view.clientWidth)
+     view.scrollLeft=x-view.clientWidth/2
+   }
+  }
+ }
+ function alignColumns(){
+  if(fan||outline)return
+  const stride=(column+gap)*zoom
+  const offset=tree.offsetLeft+column*zoom/2-view.scrollLeft
+  generations.style.setProperty('--cell',px(Math.min(210,column*zoom)))
+  generations.style.setProperty('--type',px(Math.max(8,Math.min(15,stride/9))))
+  for(const [i,button] of [...generations.children].entries()){
+   button.style.left=px(offset+i*stride)
+  }
+ }
+ view.addEventListener('scroll',alignColumns,{passive:true})
  function diagram(){
   const cells=[],lines=[]
   let row=0,levels=0
   outline=view.clientWidth<970
   const dense=!outline&&people.filter(active).length>38&&view.clientHeight<880
   tree.classList.toggle('dense',dense)
-  const gap=40,cw=202,ch=outline?57:dense?37:49,space=dense?4:7,step=view.clientWidth<355?16:21
+  const cw=column,ch=outline?72:dense?37:49,space=dense?4:7
+  const step=view.clientWidth<355?15:20
   // The subtrees can share vertical space in columns where only one has cards.
   function visit(p,depth){
-   const box={p,depth,x:outline?depth*step:depth*(cw+gap),y:outline?row++*68:0}
+   const indent=depth<=5?depth*step:5*step+(depth-5)*10
+   const box={p,depth,x:outline?Math.min(indent,Math.max(0,view.clientWidth-230)):depth*(cw+gap),y:outline?row++*(ch+9):0}
    cells.push(box)
    levels=Math.max(levels,depth+1)
    const kids=parents(p).map(q=>visit(q,depth+1))
@@ -919,18 +1025,18 @@ function start({people,root,sources,archiveHosts:hosts}){
    vector(svg,'path',{d,fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':uncertain?'5 4':'none'})
   }
   tree.classList.toggle('outline',outline)
-  for(const {x,y,p} of cells){
+  for(const {x,y,p,depth} of cells){
    const b=add(tree,'button','', 'person '+(p.side||'root')+' '+p.status)
    b.dataset.id=p.id
+   b.dataset.level=depth+1
    b.setAttribute('aria-label',label(p));b.title=label(p)
    bounds(b,x,y,outline?w-x:cw,ch)
    const marker=add(b,'span',({root:'D',proof:'✓',candidate:'?',family:'●'})[p.status],'marker')
    marker.setAttribute('aria-hidden','true')
    const info=add(b,'span','','info')
    add(info,'strong',p.name)
-   const line=p.status==='candidate'?p.tag||p.role:short(p)
-   add(info,'small',line)
-   if(outline&&w-x>355&&p.tag)add(b,'span',p.role,'moreRole')
+   if(outline)add(info,'small',relation(p),'degree')
+   if(p.tag||!outline)add(info,'small',p.tag||p.role)
    b.onclick=()=>card(p)
   }
   return levels
@@ -939,6 +1045,7 @@ function start({people,root,sources,archiveHosts:hosts}){
   outline=false
   const depth=p=>1+Math.max(0,...parents(p).map(depth))
   const levels=depth(origin)
+  headings(levels)
   const inner=104,band=155,R=inner+band*(levels-1)
   const portrait=view.clientHeight>view.clientWidth*1.12
   w=R*2+16;h=R+18
@@ -947,7 +1054,7 @@ function start({people,root,sources,archiveHosts:hosts}){
   function slice(p,level,a,b){
    const r=level?inner+band*(level-1):0,rr=level?r+band:inner
    const d='M'+xy(rr,a)+'A'+[rr,rr,0,0,1, ...xy(rr,b)]+'L'+xy(r,b)+(r?'A'+[r,r,0,0,0,...xy(r,a)]:'')+'Z'
-   const g=vector(svg,'g',{class:'sector '+(p.side||'root')+' '+p.status,tabindex:0,role:'button','data-id':p.id,'aria-label':label(p)})
+   const g=vector(svg,'g',{'data-level':level+1,class:'sector '+(p.side||'root')+' '+p.status,tabindex:0,role:'button','data-id':p.id,'aria-label':label(p)})
    vector(g,'title',{}).textContent=label(p)
    const color=p.status==='candidate'?'#ffe0ab':p.status==='proof'?'#bee4d8':p.side==='m'?'#f4c9cf':p.side==='f'?'#ddc9e8':'#884665'
    vector(g,'path',{d,fill:color,'stroke-dasharray':p.status==='candidate'?'8 4':'none'})
@@ -958,7 +1065,8 @@ function start({people,root,sources,archiveHosts:hosts}){
    const tilt=radial?(portrait?theta-90:theta<=90?theta:theta-180):0
    const info=vector(g,'g',{transform:'translate('+x+' '+y+') rotate('+tilt+')','text-anchor':'middle'})
    const lines=level?p.name.split(' '):[p.name]
-   const detail=p.status==='candidate'?'? Jelölt':level>=4?p.role.split(' ').pop():short(p)
+   const kinship=p.role.split(' ').pop()
+   const detail=(level+1)+' · '+kinship+(p.status==='candidate'?' ?':'')
    const narrow=(b-a)*(r+band*.5)<220
    const font=radial?23:level?narrow?23:portrait?28:26:30
    const length=radial?130:level?Math.min(140,(r+band*.5)*Math.sin((b-a)/2)*1.7):portrait?83:144
@@ -969,8 +1077,19 @@ function start({people,root,sources,archiveHosts:hosts}){
     const actual=node.getComputedTextLength()
     if(actual>length)node.style.fontSize=px(size*length/actual)
    }
-   lines.forEach((v,i)=>textline(v,(i-(lines.length-1)/2)*font-3,font,'name'))
-   if((!radial||level===4)&&(!portrait||level>0))textline(detail,lines.length===1?22:font+10,level===4?15:16,'relation')
+   const extra=level>0&&level<=3&&p.tag
+   const center=level?(extra?-17:-10):-3
+   lines.forEach((v,i)=>textline(v,(i-(lines.length-1)/2)*font+center,font,'name'))
+   if(level||!portrait)textline(detail,level?center+((lines.length-1)/2)*font+21:22,level>=4?16:17,'relation')
+   if(extra)textline(p.tag,center+(lines.length-1)/2*font+40,15,'relation')
+   if(radial){
+    const limit=2*r*Math.sin((b-a)/2)-9
+    const box=info.getBBox()
+    if(box.height>limit){
+     const scale=Math.max(.01,limit/box.height)
+     info.setAttribute('transform',info.getAttribute('transform')+' scale('+scale+') translate(0 '+(-box.y-box.height/2)+')')
+    }
+   }
    g.onclick=()=>card(p)
    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card(p)}}
    const group=parents(p)
@@ -987,12 +1106,12 @@ function start({people,root,sources,archiveHosts:hosts}){
  function size(fit=false){
   const cx=(view.scrollLeft+view.clientWidth/2)/Math.max(1,canvas.offsetWidth)
   const cy=(view.scrollTop+view.clientHeight/2)/Math.max(1,canvas.offsetHeight)
-  const pad=outline?24:(!fan&&tree.classList.contains('dense'))||view.clientWidth<620||view.clientHeight<350?12:34
+  const pad=outline?24:(!fan||view.clientWidth<620||view.clientHeight<350)?12:34
   base=outline?1:Math.min((view.clientWidth-pad)/w,(view.clientHeight-pad)/h,fan?1.26:1.13)
-  base=Math.max(.15,base)
+  base=Math.max(fan ? .06 : .15,base)
   if(!manual){
    zoom=base
-   if(!fan&&!outline&&!fit)zoom=Math.max(base,Math.min(tree.classList.contains('dense') ? .62 : .76,(view.clientWidth-pad)/w))
+   if(!fan&&!outline&&!fit)zoom=Math.max(base,Math.min(tree.classList.contains('dense') ? .59 : .72,(view.clientWidth-pad)/w))
   }
   const W=Math.max(view.clientWidth,w*zoom+pad),H=Math.max(view.clientHeight,h*zoom+pad)
   canvas.style.width=px(W);canvas.style.height=px(H)
@@ -1001,19 +1120,24 @@ function start({people,root,sources,archiveHosts:hosts}){
   tree.style.transform='scale('+zoom+')'
   view.scrollLeft=manual?W*cx-view.clientWidth/2:(W-view.clientWidth)/2
   view.scrollTop=manual?H*cy-view.clientHeight/2:!fan?0:(H-view.clientHeight)/2
+  alignColumns()
   el('scale').textContent=Math.round(100*zoom)+'%'
   el('minus').disabled=zoom<=Math.min(.4,base)
   el('plus').disabled=zoom>=2.6
  }
  function render(){
-  query.placeholder=window.innerWidth<590?'Keresés':'Név keresése'
+  query.placeholder=window.innerWidth<1100?'Keresés':'Név vagy nemzedék'
   manual=false
   tree.replaceChildren()
   el('app').classList.toggle('fan',fan)
   el('showFan').setAttribute('aria-pressed',String(fan))
   el('showTree').setAttribute('aria-pressed',String(!fan))
   all('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===side)))
+  // A fejlécek helye az ágrajz elrendezése előtt legyen ismert.
+  generations.hidden=!fan&&view.clientWidth<970
   const n=fan?wheel():diagram()
+  if(!fan)headings(n)
+  highlight(selected)
   const current=people.filter(active), count=current.filter(p=>p.status==='candidate').length
   el('count').textContent=n+' nemzedék · '+(current.length-count)+' személy'+(count?' + '+count+' jelölt':'')
   size()
